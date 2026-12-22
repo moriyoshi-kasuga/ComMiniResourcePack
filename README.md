@@ -18,3 +18,9 @@ assets/commini/
 ## 手元で確かめる
 
 このrepoをクライアントの `resourcepacks` に置いて有効にします。ファイルを変えたら、F3+Tで読み直します。
+
+## 配布
+
+`main` にpushすると、GitHub Actionsが新しいReleaseを作り、`ComMiniResourcePack.zip` と `metadata.json` を置きます。
+
+最新の `metadata.json` は `https://github.com/moriyoshi-kasuga/ComMiniResourcePack/releases/latest/download/metadata.json` で取れます。中にzipのURLとSHA-1があります。

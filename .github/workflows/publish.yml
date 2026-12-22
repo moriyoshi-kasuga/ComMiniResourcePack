@@ -2,48 +2,37 @@ name: publish
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+    paths:
+      - "assets/**"
+      - pack.mcmeta
+      - pack.png
+      - .github/workflows/publish.yml
+
+permissions:
+  contents: write
+
+# 古いpushのReleaseが、後からlatestになるのを防ぐ
+concurrency:
+  group: publish
 
 jobs:
   publish:
-    name: publish
     runs-on: ubuntu-latest
-
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - run: |
-          zip -r -X resources.zip assets pack.mcmeta pack.png
-
-      - name: Calculate hash of resource.zip
-        id: calculate-hash
-        run: |
-          hash=$(sha1sum resources.zip | awk '{ print $1 }')
-          echo "hash=$hash" >> "$GITHUB_ENV"
-          echo "$hash" > hash.txt
-
-      - name: Commit and push hash.txt
+      # zipのURLの中身が変わらないように、上書きせず毎回新しいReleaseを作る
+      - name: Releaseを作る
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add hash.txt
-          git commit -m "Update hash.txt with new hash"
-          git push origin main:hash --force
-
-      - name: latest-release
-        uses: "marvinpinto/action-automatic-releases@latest"
-        with:
-          repo_token: "${{ secrets.GITHUB_TOKEN }}"
-          automatic_release_tag: "latest"
-          prerelease: true
-          files: "resources.zip"
-
-      - name: Invoke release hook
-        uses: distributhor/workflow-webhook@v3
-        with:
-          webhook_url: ${{ secrets.WEBHOOK_URL }}
-          webhook_secret: ${{ secrets.WEBHOOK_SECRET }}
-          data: '{ "hash": "${{ env.hash }}" }'
+          tag="v$GITHUB_RUN_NUMBER"
+          zip -r -X ComMiniResourcePack.zip assets pack.mcmeta pack.png
+          jq -n \
+            --arg version "$tag" \
+            --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$tag/ComMiniResourcePack.zip" \
+            --arg sha1 "$(sha1sum ComMiniResourcePack.zip | cut -d ' ' -f 1)" \
+            '{version: $version, url: $url, sha1: $sha1}' > metadata.json
+          gh release create "$tag" ComMiniResourcePack.zip metadata.json \
+            -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --generate-notes --latest
