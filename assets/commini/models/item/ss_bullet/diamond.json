@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "commini:item/ss_bullet/diamond"
+  }
+}

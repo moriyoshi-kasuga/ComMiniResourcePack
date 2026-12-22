@@ -1,6 +1,20 @@
-# ComMiniResoucePack
+# ComMiniResourcePack
 
-## Contributor
+ComMiniPluginのリソースパックです。Minecraft 26.3に対応します。
 
-自由にmainにpushしてください(push して鯖で更新のメッセージが来てリロードしたら適用されます)
-ただし、ほかの人の画像を編集する際はその人に言ってから変更をしてください
+## 構造
+
+```txt
+assets/commini/
+├── items/          アイテムの定義。pluginは `item_model` でここを指定する
+├── models/item/    形。Blockbenchの出力を置く
+└── textures/item/  画像
+```
+
+例えば `commini:ss_bullet/iron` は、`items/ss_bullet/iron.json`、`models/item/ss_bullet/iron.json`、`textures/item/ss_bullet/iron.png` の順にたどります。
+
+バニラのファイルは上書きしません。
+
+## 手元で確かめる
+
+このrepoをクライアントの `resourcepacks` に置いて有効にします。ファイルを変えたら、F3+Tで読み直します。
