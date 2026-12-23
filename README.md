@@ -23,4 +23,12 @@ assets/commini/
 
 `main` にpushすると、GitHub Actionsが新しいReleaseを作り、`ComMiniResourcePack.zip` と `metadata.json` を置きます。
 
-最新の `metadata.json` は `https://github.com/moriyoshi-kasuga/ComMiniResourcePack/releases/latest/download/metadata.json` で取れます。中にzipのURLとSHA-1があります。
+`metadata.json` の項目:
+
+| 項目 | 内容 |
+|---|---|
+| `commit` | commit hash |
+| `title` | commitメッセージの1行目 |
+| `committed_at` | commitの日時（ISO 8601） |
+| `url` | zipのURL |
+| `sha1` | zipのSHA-1 |

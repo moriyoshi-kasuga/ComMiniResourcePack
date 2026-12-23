@@ -12,10 +12,6 @@ on:
 permissions:
   contents: write
 
-# 古いpushのReleaseが、後からlatestになるのを防ぐ
-concurrency:
-  group: publish
-
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -30,9 +26,11 @@ jobs:
           tag="v$GITHUB_RUN_NUMBER"
           zip -r -X ComMiniResourcePack.zip assets pack.mcmeta pack.png
           jq -n \
-            --arg version "$tag" \
+            --arg commit "$GITHUB_SHA" \
+            --arg title "$(git log -1 --format=%s)" \
+            --arg committed_at "$(git log -1 --format=%cI)" \
             --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$tag/ComMiniResourcePack.zip" \
             --arg sha1 "$(sha1sum ComMiniResourcePack.zip | cut -d ' ' -f 1)" \
-            '{version: $version, url: $url, sha1: $sha1}' > metadata.json
+            '{commit: $commit, title: $title, committed_at: $committed_at, url: $url, sha1: $sha1}' > metadata.json
           gh release create "$tag" ComMiniResourcePack.zip metadata.json \
-            -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --generate-notes --latest
+            -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --generate-notes
