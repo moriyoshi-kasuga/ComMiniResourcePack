@@ -1,4 +1,5 @@
 {
+	"format_version": "26.3",
 	"credit": "Made with Blockbench",
 	"texture_size": [32, 32],
 	"textures": {
@@ -25,7 +26,7 @@
 			"rotation": {"angle": 0, "axis": "z", "origin": [21.1, 1, 1]},
 			"faces": {
 				"north": {"uv": [3, 0, 9, 2], "rotation": 180, "texture": "#0"},
-				"east": {"uv": [0, 0, 2, 2], "rotation": 180, "texture": "#0"},
+				"east": {"uv": [14, 0, 16, 2], "texture": "#0"},
 				"south": {"uv": [3, 0, 9, 2], "texture": "#0"},
 				"west": {"uv": [0, 0, 2, 2], "rotation": 180, "texture": "#0"},
 				"up": {"uv": [3, 0, 9, 2], "texture": "#0"},
@@ -206,6 +207,7 @@
 			}
 		}
 	],
+	"gui_light": "front",
 	"display": {
 		"thirdperson_righthand": {
 			"rotation": [65, 90, -155],
@@ -230,9 +232,9 @@
 			"scale": [0.9, 0.9, 0.9]
 		},
 		"gui": {
-			"rotation": [0, 0, 37.5],
-			"translation": [-6, 5.5, 0],
-			"scale": [0.9, 0.9, 0.9]
+			"rotation": [25, -40, 40],
+			"translation": [-6.41, 2.44, 0],
+			"scale": [0.69, 0.69, 0.69]
 		},
 		"head": {
 			"rotation": [0, 92.5, 0],
@@ -248,6 +250,7 @@
 		{
 			"name": "group",
 			"origin": [0, 0, 0],
+			"scope": 0,
 			"color": 0,
 			"children": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
 		}
