@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "commini:item/ss_bullet/amethyst"
+    "model": "commini:item/ss/bullet/iron"
   }
 }
