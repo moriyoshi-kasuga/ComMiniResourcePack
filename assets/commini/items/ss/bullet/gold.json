@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "commini:item/ss_bullet/iron"
+    "model": "commini:item/ss/bullet/gold"
   }
 }

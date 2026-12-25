@@ -11,7 +11,7 @@ assets/commini/
 └── textures/item/  画像
 ```
 
-例えば `commini:ss_bullet/iron` は、`items/ss_bullet/iron.json`、`models/item/ss_bullet/iron.json`、`textures/item/ss_bullet/iron.png` の順にたどります。
+例えば `commini:ss/bullet/iron` は、`items/ss/bullet/iron.json`、`models/item/ss/bullet/iron.json`、`textures/item/ss/bullet/iron.png` の順にたどります。
 
 バニラのファイルは上書きしません。
 
