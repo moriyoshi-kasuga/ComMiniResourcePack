@@ -1,0 +1,7 @@
+{
+  "parent": "commini:item/ss/emergency_escape/charging",
+  "textures": {
+    "layer0": "minecraft:item/ender_pearl",
+    "layer1": "commini:item/ss/emergency_escape/draw_03"
+  }
+}

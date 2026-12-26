@@ -1,0 +1,6 @@
+{
+  "parent": "commini:item/ss/jump/hold",
+  "textures": {
+    "layer0": "commini:item/ss/jump/folded"
+  }
+}

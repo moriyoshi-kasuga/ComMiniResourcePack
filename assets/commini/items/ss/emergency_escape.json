@@ -1,0 +1,83 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "property": "minecraft:using_item",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "commini:item/ss/emergency_escape/idle"
+    },
+    "on_true": {
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:use_duration",
+      "fallback": {
+        "type": "minecraft:model",
+        "model": "commini:item/ss/emergency_escape/draw_01"
+      },
+      "entries": [
+        {
+          "threshold": 6,
+          "model": {
+            "type": "minecraft:model",
+            "model": "commini:item/ss/emergency_escape/draw_02"
+          }
+        },
+        {
+          "threshold": 12,
+          "model": {
+            "type": "minecraft:model",
+            "model": "commini:item/ss/emergency_escape/draw_03"
+          }
+        },
+        {
+          "threshold": 18,
+          "model": {
+            "type": "minecraft:model",
+            "model": "commini:item/ss/emergency_escape/draw_04"
+          }
+        },
+        {
+          "threshold": 24,
+          "model": {
+            "type": "minecraft:model",
+            "model": "commini:item/ss/emergency_escape/draw_05"
+          }
+        },
+        {
+          "threshold": 30,
+          "model": {
+            "type": "minecraft:model",
+            "model": "commini:item/ss/emergency_escape/draw_06"
+          }
+        },
+        {
+          "threshold": 36,
+          "model": {
+            "type": "minecraft:model",
+            "model": "commini:item/ss/emergency_escape/draw_07"
+          }
+        },
+        {
+          "threshold": 42,
+          "model": {
+            "type": "minecraft:model",
+            "model": "commini:item/ss/emergency_escape/draw_08"
+          }
+        },
+        {
+          "threshold": 48,
+          "model": {
+            "type": "minecraft:model",
+            "model": "commini:item/ss/emergency_escape/draw_09"
+          }
+        },
+        {
+          "threshold": 54,
+          "model": {
+            "type": "minecraft:model",
+            "model": "commini:item/ss/emergency_escape/draw_10"
+          }
+        }
+      ]
+    }
+  }
+}
